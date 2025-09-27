@@ -1,0 +1,58 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "ScePSX/1.0.0": {
+        "dependencies": {
+          "OpenGL": "0.4.0.0",
+          "vk": "1.0.25.0"
+        },
+        "runtime": {
+          "ScePSX.dll": {}
+        },
+        "resources": {
+          "zh-CN/ScePSX.resources.dll": {
+            "locale": "zh-CN"
+          }
+        }
+      },
+      "OpenGL/0.4.0.0": {
+        "runtime": {
+          "OpenGL.dll": {
+            "assemblyVersion": "0.4.0.0",
+            "fileVersion": "0.4.0.0"
+          }
+        }
+      },
+      "vk/1.0.25.0": {
+        "runtime": {
+          "vk.dll": {
+            "assemblyVersion": "1.0.25.0",
+            "fileVersion": "1.0.25.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ScePSX/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenGL/0.4.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "vk/1.0.25.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
