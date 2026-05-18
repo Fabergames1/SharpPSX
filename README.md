@@ -1,106 +1,326 @@
-## SharpPSX - um emulador PS1 leve totalmente desenvolvido em C# 
+# 🎮 SharpPSX
 
-## Principais Características
-- **Salvar Estados**: Salve e carregue o progresso do jogo a qualquer momento.
-- **PGXP**: suportado por back-ends de software e hardware, com todos os ajustes entrando em vigor instantaneamente sem exigir um reinício.
-- **Suporte a vários renderizadores**: alterne dinamicamente entre os renderizadores D2D, D3D, OpenGL e Vulkan para se adaptar a diferentes configurações de hardware.
-- **Dimensionamento de resolução**: o back-end de Hardware suporta até 4K de saída de resolução nativa, enquanto o back-end de software melhora os visuais através do dimensionamento XBR e JINC.
-- **Ferramentas de memória**: edição de memória e funcionalidade de pesquisa para usuários avançados para modificar o comportamento do jogo.
-- **Suporte a Truques**: habilite códigos de truques para desbloquear conteúdo oculto ou ajustar a dificuldade do jogo.
-- **Multijogador Online**: suporta jogabilidade em rede para reviver experiências de jogo clássicas.
-- **Save Management**: gerencie facilmente vários arquivos salvos.
+Emulador experimental de Sony PlayStation (PS1) desenvolvido em C# com foco em emulação de hardware, debugging e estudo da arquitetura do console.
 
-## Visão Geral Do Desempenho
+---
 
-/ Modo De Renderização / Uso De Memória / Hardware Recomendado / Modo Back-End |
-|----------------|--------------|----------------------|-----------------------|
-/ D2D | ~32 MB / máquinas mais antigas |Software / 
-/ D3D / ~ 52 MB | dispositivos mais antigos |Software / 
-| OpenGL / ~86 MB / ~ 138 MB | dispositivos modernos | Software / OpenGL |
-/ Vulkan / ~120 MB / ~143 MB / dispositivos modernos / Software / Vulkan |
+# 📌 Sobre o Projeto
 
-** O PGXP é suportado em back-ends de software, OpenGL e Vulkan; sistemas mais antigos devem habilitá-lo com cautela.**
-> * * Teste de desempenho suave**: funciona a 60 qps num Intel Celeron i3 3215U. * sem gamedb, sem reshade.*
+O **SharpPSX** é um projeto voltado para emulação do primeiro PlayStation da Sony, implementando diversos componentes internos do console para fins de aprendizado, pesquisa e compatibilidade.
 
-> * * Hardware Backend**: melhor qualidade gráfica nativa, menor uso da CPU  
-> OpenGL requer uma GPU compatível com OpenGL 3.3+  
-> Vulkan requer uma GPU compatível com Vulkan 1.1+
+O projeto foi desenvolvido utilizando tecnologias modernas do ecossistema .NET e possui ferramentas para análise do funcionamento interno do hardware do PS1.
 
-### Como utilizar o
+Principais recursos:
 
-#### 1. Configuração do BIOS valuetech
-> * * Nota**: Devido a restrições legais, o emulador não inclui ficheiros BIOS. Por favor, obtenha um arquivo BIOS legal.
-- Extrair o ficheiro BIOS (por exemplo, ' SCPH1001.BIN') a partir da sua consola PlayStation.
-- Coloque o ficheiro na pasta` bios ' do emulador:
-/ SharpPSX<br>
-BIOS / < br>
-Constantine 
-scph1001.bin<br>
-Saves / < br>
-Valuetech.exe<br>
+* 🎮 Emulação de jogos de PlayStation 1
+* 🧠 Emulação da CPU MIPS R3000A
+* 🖥️ GPU do PlayStation
+* 🔊 Sistema SPU de áudio
+* 💾 Leitura de BIOS e discos
+* 🔍 Ferramentas de debug
+* 📜 Visualização de instruções
+* 🎨 Renderização gráfica
+* ⚙️ Gerenciamento de memória e barramentos
 
-#### 2. Utilização Do ReShade
-- ReShade está disponível nos modos de renderização OpenGL e Vulkan.
-- >Para D3D, o ReShade tem de ser instalado separadamente.
-- Prima * * Home * * para abrir a interface de definições do ReShade.
-- Carregar ficheiros de sombreador pré-configurados (estão disponíveis várias predefinições).
+---
 
-#### 3. Jogos Multi-Discos
-- **Cartão de memória 1**: cada disco utiliza o seu próprio cartão de memória.
-- **Cartão de memória 2**: partilhado em todos os discos, recomendado para jogos com vários discos.
+# 🛠️ Tecnologias Utilizadas
 
-#### 4. Definições Do Controlador Extraterritorial
-- As definições do teclado podem ser configuradas no menu Ficheiro.
-- Os controladores são plug-and-play, sem necessidade de configuração adicional.
+## Linguagem
 
-## Perguntas Frequentes
+* C#
 
-### Q: Por que não posso começar o jogo?
-A: assegurar o seguinte:
-1. O arquivo BIOS está configurado corretamente.
-2. O formato do ficheiro de imagem do jogo está correcto (por exemplo,`.bin/.cue','.img/.cue', ou'.iso`).
+## Framework
 
-### P: Quais jogos são suportados pelo emulador?
-R: os jogos mais comuns são suportados.
+* .NET 6
+* Windows Forms
 
-### P: O Que devo fazer se o uso da CPU for muito alto?
-R: Se o uso da CPU for Alto, tente usar o renderizador D2D ou reduza a resolução interna.
+## APIs e Bibliotecas
 
-### P: Como posso melhorar a qualidade gráfica nativa?
-R: pressione F11 várias vezes e use a tecla Home para selecionar ReShade para gráficos aprimorados.
+* SharpDX
+* NAudio
+* OpenGL / DirectX
 
-### Q: Como faço para corrigir problemas de dessincronização de áudio?
-R: tente ajustar o tamanho do buffer de áudio ou mudar o dispositivo de saída de áudio.
+---
 
-### P: ele suporta todas as versões da região PS1?
-R: Sim, suporta os formatos NTSC-J, NTSC-U e PAL.
+# 📂 Estrutura do Projeto
 
-### Q: Por que o controlador não está vibrando?
-R: para jogos que suportam feedback de vibração, você precisa pressionar * * F10 * * para alternar para * * modo analógico**
+```bash
+SharpPSX/
+├── cpu/
+├── gpu/
+├── spu/
+├── memory/
+├── bios/
+├── renderer/
+├── debugger/
+├── forms/
+├── Program.cs
+├── MainForm.cs
+└── SharpPSX.sln
+```
 
-### P: Por Que o Vulkan usa mais memória?
-R: porque requer memória extra para armazenar:
-- 3 buffers de comando fora de ordem
-- 5 protocolos de sincronização não assinados
-- 11 piadas camada de validação
-- Amostras de cabelo preciosas do desenvolvedor
+---
 
-### P: o suporte multiplataforma está disponível?
-R: atualmente, apenas o Windows é suportado. Os planos futuros incluem Suporte Para Linux / macOS via.net MAUI ou Avalonia.
+# 🎮 Recursos Principais
 
-## Como construir
-1. O projecto baseia-se no.NET 8.0 framework.
-2. As declarações SDL estão incluídas no código. A DLL SDL2 ja vem inclusa no diretorio de compilação.
-3. Para OpenGL, instale o OpenGL.NET pacote NuGet (. net 4.7 framework, pode ter problemas de compatibilidade) ou adicionar manualmente dependências usando OpenGL.dll (. net 8.0 compilado).
-4. Para Vulkan, use o pacote vk NuGet ou adicione manualmente dependências usando vk.dll.
-5. Se estiver usando uma estrutura abaixo do. NET 8.0, modifique o arquivo de projeto manualmente.
-6. Alguns códigos principais são baseados em https://github.com/BluestormDNA/ProjectPSX.
+## 🧠 Emulação da CPU
 
-## Como contribuir
-Congratulamo-nos com contribuições para o SharpPSX, incluindo envios de código, relatórios de problemas ou melhorias na documentação. Veja como você pode participar:
-- **Apresentar questões**: Comunicar problemas ou sugestões sobre as [questões] envie um email para fabriciodesenvolvedordeti@gmail.com
-- **Enviar PRs**: bifurcar o projeto e enviar Pull Requests.
+Implementação baseada na arquitetura:
 
-### Isenção De Responsabilidade
-O SharpPSX é um projecto de código aberto destinado exclusivamente a fins de aprendizagem e investigação. Certifique-se de ter ROMs de jogos legais e arquivos BIOS e cumpra as leis e regulamentos relevantes.
-< / detalhes>
+* MIPS R3000A
+
+Recursos:
+
+* Decodificação de instruções
+* Pipeline de execução
+* Addressing modes
+* Operações aritméticas
+* Controle de interrupções
+* Execução de BIOS
+
+---
+
+## 🖥️ GPU do PlayStation
+
+Recursos gráficos:
+
+* Renderização 2D
+* Renderização 3D
+* Sprites
+* Polígonos
+* VRAM handling
+* Texture mapping
+* Controle de resolução
+* Framebuffer rendering
+
+---
+
+## 🔊 Sistema de Áudio (SPU)
+
+Funcionalidades:
+
+* Reprodução de áudio
+* Processamento de canais
+* Efeitos sonoros
+* Streaming de áudio
+* Compatibilidade SPU
+
+---
+
+## 💾 Sistema de Disco e BIOS
+
+Compatibilidade com:
+
+* BIOS do PlayStation
+* Leitura de ISOs
+* CD-ROM virtual
+* Sistemas de arquivos do PS1
+
+Formatos suportados:
+
+```bash
+.bin
+.iso
+.img
+.cue
+```
+
+---
+
+# 🔍 Ferramentas de Debug
+
+O projeto inclui ferramentas para análise interna:
+
+## 📜 Code Viewer
+
+* Visualização de instruções
+* Trace da CPU
+* Breakpoints
+* Step-by-step
+* Debug em tempo real
+
+## 📊 Memory Viewer
+
+* Visualização de RAM
+* Monitoramento de memória
+* Análise hexadecimal
+* Dump de memória
+
+## 🎨 GPU Viewer
+
+* Visualização de VRAM
+* Texturas
+* Paletas
+* Framebuffers
+
+---
+
+# ⚙️ Sistema de Renderização
+
+O SharpPSX possui:
+
+* Renderização acelerada por hardware
+* Compatibilidade DirectX/OpenGL
+* Processamento de polígonos
+* Controle de sincronização
+* Gerenciamento de frame timing
+
+---
+
+# ▶️ Como Executar
+
+## Pré-requisitos
+
+* Windows 10 ou superior
+* .NET 6 SDK
+* Visual Studio 2022
+
+---
+
+## 🔧 Compilação
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/seu-usuario/SharpPSX.git
+```
+
+Abra o projeto no Visual Studio.
+
+Compile em:
+
+```bash
+Release
+```
+
+ou
+
+```bash
+Debug
+```
+
+---
+
+# 🚀 Executando
+
+Após compilar:
+
+1. Abra o executável
+2. Configure a BIOS
+3. Selecione a ISO ou jogo
+4. Configure vídeo e áudio
+5. Execute o jogo
+
+---
+
+# 📦 Dependências
+
+O projeto utiliza bibliotecas como:
+
+```bash
+SharpDX
+NAudio
+System.Drawing
+```
+
+---
+
+# 🎮 Compatibilidade
+
+Compatível com:
+
+* Windows x64
+* .NET 6
+* BIOS de PlayStation 1
+
+---
+
+# 📸 Interface
+
+O projeto possui:
+
+* Janela principal
+* Debugger integrado
+* Viewer de registradores
+* Visualizador de memória
+* Ferramentas gráficas
+* Monitor de execução
+* Interface de configuração
+
+---
+
+# 🎯 Objetivos do Projeto
+
+O SharpPSX foi criado para:
+
+* Estudo da arquitetura do PlayStation
+* Pesquisa em emulação
+* Engenharia reversa
+* Desenvolvimento de ferramentas de debug
+* Preservação de hardware clássico
+* Aprendizado de programação de baixo nível
+
+---
+
+# 🚀 Melhorias Futuras
+
+* Compatibilidade ampliada
+* Save states
+* Shader support
+* Melhor sincronização de áudio
+* Otimizações gráficas
+* Vulkan renderer
+* Netplay
+* Sistema de plugins
+* Interface modernizada
+
+---
+
+# 🤝 Contribuição
+
+Contribuições são bem-vindas.
+
+## Fluxo recomendado
+
+```bash
+# Fork do projeto
+
+# Criar branch
+
+git checkout -b feature/minha-feature
+
+# Commit
+
+git commit -m "feat: nova funcionalidade"
+
+# Push
+
+git push origin feature/minha-feature
+```
+
+---
+
+# 📝 Licença
+
+Este projeto está licenciado sob a licença MIT.
+
+Consulte o arquivo:
+
+```bash
+LICENSE
+```
+
+---
+
+# 👨‍💻 Autor
+
+Desenvolvido por **Fabricio Perrone**.
+
+---
+
+# ⭐ Considerações Finais
+
+O SharpPSX é um projeto avançado de emulação do PlayStation 1 focado em fidelidade técnica, aprendizado de hardware e desenvolvimento de ferramentas de debugging.
+
+Se este projeto ajudou você ou foi útil para aprendizado, considere deixar uma ⭐ no repositório.
